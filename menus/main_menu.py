@@ -222,6 +222,9 @@ def main_menu ():
                 elif e .key ==pygame .K_UP :
                     selected =(selected -1 )%len (menu_items )
                 elif e .key ==pygame .K_RETURN :
+                    if menu_keys [selected ]=="boss"and data .get ("campaign_level",1 )<30 :
+                        music_manager .play_sfx ("hit")
+                        continue 
                     music_manager .play_sfx ("ui_click")
                     return menu_keys [selected ]
                 elif e .key ==pygame .K_F11 :

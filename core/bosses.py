@@ -55,6 +55,7 @@ class Boss :
         self .dash_timer =0 
         self .phase =1 
         self .overheat =0 
+        self .rocket_timer =0 
         self .heat =0 
         self .attack_n =0 
         self .warn_timer =0 
@@ -105,7 +106,21 @@ class Boss :
                         self .heat =0 
                         self .overheat =150 +random .randint (0 ,60 )
 
+        if self .boss_level >=30 and self .entered and player_x is not None :
+            self .rocket_timer +=dt 
+            if self .rocket_timer >=300 and len (self .bullets )<self .max_bullets -5 :
+                self .rocket_timer =0 
+                base =math .atan2 (player_y -self .y ,player_x -self .x )
+                for k in range (5 ):
+                    b =BossBullet (self .x ,self .y ,base +(k -2 )*0.12 ,3 ,self .light_color )
+                    b .homing =True 
+                    self .bullets .append (b )
+
         for b in self .bullets [:]:
+            if getattr (b ,"homing" ,False )and player_x is not None :
+                tgt =math .atan2 (player_y -b .y ,player_x -b .x )
+                diff =(tgt -b .angle +math .pi )%math .tau -math .pi 
+                b .angle +=max (-0.03 ,min (0.03 ,diff ))
             b .update (dt )
             if b .x <-50 or b .x >WIDTH +50 or b .y <-50 or b .y >HEIGHT +50 :
                 self .bullets .remove (b )
@@ -269,9 +284,12 @@ class BossSummoner (Boss ):
         if self .summon_timer >=self .summon_delay and self .entered :
             self .summon_timer =0 
             for i in range (2 +self .boss_level //3 ):
+                if len (self .summoned_enemies )>=4 :
+                    break 
                 e =Enemy (self .boss_level )
                 e .x =random .randint (80 ,WIDTH -80 )
                 e .y =self .y +40 
+                e .life =120 
                 self .summoned_enemies .append (e )
 
     def draw (self ):
@@ -283,8 +301,9 @@ class BossSummoner (Boss ):
 
     def update_summoned (self ,player_x ,player_y ,dt ):
         for e in self .summoned_enemies [:]:
+            e .life =getattr (e ,"life" ,120 )-dt 
             e .update (player_x ,player_y ,dt )
-            if e .hp <=0 or e .y >HEIGHT +50 :
+            if e .hp <=0 or e .y >HEIGHT +50 or e .life <=0 :
                 self .summoned_enemies .remove (e )
 
 
