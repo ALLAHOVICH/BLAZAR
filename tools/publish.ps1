@@ -40,7 +40,7 @@ git add -A
 git -c user.name="BLAZAR" -c user.email="blazar@local" commit -m "BLAZAR release $Tag" 2>$null
 if ($LASTEXITCODE -ne 0) { Write-Host "Nothing to commit" }
 
-git remote remove origin 2>$null
+cmd /c "git remote remove origin 2>nul"
 git remote add origin "https://github.com/$Owner/$Repo.git"
 
 Write-Host "Pushing main..."
