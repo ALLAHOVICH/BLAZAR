@@ -213,6 +213,7 @@ def settings_menu ():
 
         back =pygame .Rect (20 ,HEIGHT -55 ,140 ,40 )
         save =pygame .Rect (180 ,HEIGHT -55 ,220 ,40 )
+        folder =pygame .Rect (420 ,HEIGHT -55 ,320 ,40 )
 
         pygame .draw .rect (settings.screen ,DARK_GRAY ,back ,border_radius =8 )
         pygame .draw .rect (settings.screen ,WHITE ,back ,2 ,border_radius =8 )
@@ -225,6 +226,11 @@ def settings_menu ():
         save_txt =font .render (get_text ('save',lang ),True ,BLACK )
         settings.screen .blit (save_txt ,(save .centerx -save_txt .get_width ()//2 ,
         save .centery -save_txt .get_height ()//2 ))
+        pygame .draw .rect (settings.screen ,(40 ,60 ,110 ),folder ,border_radius =8 )
+        pygame .draw .rect (settings.screen ,WHITE ,folder ,2 ,border_radius =8 )
+        folder_txt =font .render ("ОТКРЫТЬ ПАПКУ ИГРЫ"if lang =="ru"else "OPEN GAME FOLDER",True ,WHITE )
+        settings.screen .blit (folder_txt ,(folder .centerx -folder_txt .get_width ()//2 ,
+        folder .centery -folder_txt .get_height ()//2 ))
 
         if saved_flash >0 :
             saved_flash -=frame_dt ()
@@ -250,6 +256,17 @@ def settings_menu ():
             set_vsync (pending ["vsync"])
             music_manager .set_music_volume (pending ["music_volume"]/100.0 )
             saved_flash =90 
+            music_manager .play_sfx ("ui_click")
+        if click and folder .collidepoint (mp ):
+            import os ,sys 
+            if getattr (sys ,"frozen",False ):
+                target =os .path .dirname (sys .executable )
+            else :
+                target =os .path .dirname (os .path .dirname (os .path .abspath (__file__ )))
+            try :
+                os .startfile (target )
+            except Exception :
+                pass 
             music_manager .play_sfx ("ui_click")
 
         if editing_nick :

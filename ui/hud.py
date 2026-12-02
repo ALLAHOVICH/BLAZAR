@@ -155,11 +155,11 @@ campaign_level =0 ,wingmen_count =0 ,lang ="en",survival_time =0 ,effects =None 
     draw_scroll_text (f"{get_text ('crystals',lang )}: {crystal_display }",small_font ,(140 ,220 ,255 ),box_x ,32 ,box_w )
 
     score_text =small_font .render (f"{get_text ('score',lang )}: {score }",True ,WHITE )
-    settings.screen .blit (score_text ,(WIDTH -170 ,50 ))
+    settings.screen .blit (score_text ,(WIDTH -170 ,HEIGHT -92 ))
 
     if data .get ("show_fps",True ):
         fps_text =small_font .render (f"FPS: {int (clock .get_fps ())}",True ,(100 ,200 ,100 ))
-        settings.screen .blit (fps_text ,(WIDTH -170 ,66 ))
+        settings.screen .blit (fps_text ,(WIDTH -170 ,HEIGHT -74 ))
 
     chip_y =88 
     for key ,seconds in (effects or []):

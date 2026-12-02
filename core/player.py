@@ -51,9 +51,9 @@ class Player :
             self .weapon_type =data .get ("weapon_type",0 )
         self .control_mode =data .get ("control_mode","mouse")
         self .last_shot =0 
-        self .level =1 
-        self .xp =0 
-        self .xp_to =50 
+        self .level =int (data .get ("player_level",1 ))
+        self .xp =int (data .get ("player_xp",0 ))
+        self .xp_to =int (data .get ("player_xp_to",50 ))
         self .anim =0 
         self .dt =1.0 
         self .temp_damage =0 
@@ -227,6 +227,15 @@ class Player :
             self .max_hp +=2 
             self .hp =min (self .max_hp ,self .hp +2 )
             leveled =True 
+        if leveled :
+            try :
+                d =load_data ()
+                d ["player_level"]=self .level 
+                d ["player_xp"]=self .xp 
+                d ["player_xp_to"]=self .xp_to 
+                save_data (d )
+            except Exception :
+                pass 
         return leveled 
 
     def take_damage (self ,amount ):
