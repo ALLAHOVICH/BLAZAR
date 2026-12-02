@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.spec
+build/
+dist/
+dist_launcher/
+launcher.log

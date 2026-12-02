@@ -1,0 +1,48 @@
+name: release
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install pygame pyinstaller
+      - name: Build game and manifest
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart("v")
+          python tools/set_version.py $ver
+          python -m PyInstaller --noconfirm --onedir --noconsole --contents-directory . --icon assets/icon.ico --add-data "assets;assets" --version-file version_info.txt BLAZAR.py
+          if ($LASTEXITCODE -ne 0) { throw "build failed" }
+          Compress-Archive -Path dist/BLAZAR/* -DestinationPath BLAZAR.zip -Force
+          $hash = (Get-FileHash BLAZAR.zip -Algorithm SHA256).Hash.ToLower()
+          $size = (Get-Item BLAZAR.zip).Length
+          $manifest = [ordered]@{
+            version = $ver
+            url = "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/BLAZAR.zip"
+            sha256 = $hash
+            size = $size
+            notes = ""
+          }
+          $manifest | ConvertTo-Json | Set-Content -Path latest.json -Encoding utf8
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: BLAZAR.zip
+          generate_release_notes: true
+      - name: Publish manifest
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          git commit -m "release: update latest.json"
+          git push origin HEAD:${{ github.event.repository.default_branch }}
