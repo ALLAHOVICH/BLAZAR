@@ -182,8 +182,7 @@ class Dialog:
             update_core.safe_extract(zip_path, staging)
             root = update_core.find_root(staging)
             events.put(("progress", (1, 1)))
-            update_core.apply_update(root, update_core.exe_path(), self.remote)
-            shutil.rmtree(staging, ignore_errors=True)
+            update_core.schedule_update(root, update_core.exe_path(), self.remote)
             try:
                 os.remove(zip_path)
             except OSError:
@@ -243,7 +242,6 @@ class Dialog:
                         return self._wait_error()
                     elif kind == "done":
                         pygame.quit()
-                        update_core.restart(update_core.exe_path(), update_core.app_dir())
                         return "restarted"
             except queue.Empty:
                 pass

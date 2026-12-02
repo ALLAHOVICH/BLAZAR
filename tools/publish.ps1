@@ -21,7 +21,7 @@ $cfg.repo = $Repo
 $cfg.tag = $Tag
 $cfg | ConvertTo-Json | Set-Content $cfgPath -Encoding utf8
 
-$targets = @("latest.json")
+$targets = @("latest.json", "docs/index.html", "installer/installer_core.py", "installer/config.json")
 $targets += @(
     "..\Installer\launcher\config.json",
     "..\Installer\installer\installer_core.py"

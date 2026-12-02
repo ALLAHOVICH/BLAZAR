@@ -177,6 +177,45 @@ def apply_update(staging_root, current_exe, version):
         json.dump({"version": str(version)}, f)
 
 
+def schedule_update(staging_root, current_exe, version):
+    import subprocess
+    import tempfile
+    target_dir = os.path.dirname(current_exe)
+    exe_name = os.path.basename(current_exe)
+    ps1 = os.path.join(tempfile.gettempdir(), "blazar-apply-%d.ps1" % os.getpid())
+    log = os.path.join(tempfile.gettempdir(), "blazar-update.log")
+    script = """param($procId, $src, $dst, $ver, $exe, $log)
+$ErrorActionPreference = "Stop"
+Add-Content -Path $log -Value ("START " + (Get-Date).ToString("s"))
+try {
+    while (Get-Process -Id $procId -ErrorAction SilentlyContinue) {
+        Start-Sleep -Milliseconds 500
+    }
+    Start-Sleep -Seconds 1
+    New-Item -ItemType Directory -Force -Path $dst | Out-Null
+    robocopy $src $dst /E /IS /IT /NFL /NDL /NJH /NJS /NP | Out-Null
+    $json = @{ version = $ver } | ConvertTo-Json
+    Set-Content -Path (Join-Path $dst "version.json") -Value $json -Encoding utf8
+    Start-Process -FilePath (Join-Path $dst $exe) -WorkingDirectory $dst
+    Start-Sleep -Seconds 2
+    Remove-Item -LiteralPath $src -Recurse -Force -ErrorAction SilentlyContinue
+    Add-Content -Path $log -Value ("OK " + (Get-Date).ToString("s"))
+} catch {
+    Add-Content -Path $log -Value ("ERR " + (Get-Date).ToString("s") + " " + $_.Exception.Message)
+}
+Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+"""
+    with open(ps1, "w", encoding="ascii", newline="\r\n") as f:
+        f.write(script)
+    flags = 0x08000000
+    ps_exe = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"),
+                          "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+    subprocess.Popen([ps_exe, "-NoProfile", "-ExecutionPolicy", "Bypass",
+                      "-File", ps1, str(os.getpid()), staging_root, target_dir,
+                      str(version), exe_name, log],
+                     creationflags=flags, close_fds=True)
+
+
 def cleanup_old_exe(current_exe):
     old = current_exe + ".old"
     if os.path.exists(old):

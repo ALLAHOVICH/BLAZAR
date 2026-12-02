@@ -5,3 +5,6 @@ build/
 dist/
 dist_launcher/
 launcher.log
+
+dist_setup/
+installer/dist_setup/
