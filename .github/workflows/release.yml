@@ -37,17 +37,11 @@ jobs:
             notes = ""
           }
           $manifest | ConvertTo-Json | Set-Content -Path latest.json -Encoding utf8
-      - name: Build installer
-        shell: pwsh
-        run: |
-          powershell -ExecutionPolicy Bypass -File installer/build.ps1
-          if ($LASTEXITCODE -ne 0) { throw "installer build failed" }
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             BLAZAR.zip
-            dist_setup/BLAZARSetup.exe
           generate_release_notes: true
       - name: Publish manifest
         shell: pwsh
