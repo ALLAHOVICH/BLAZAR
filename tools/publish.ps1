@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot\..
 
 if (-not $Owner) {
-    $Owner = (Read-Host "Ник на GitHub").Trim()
+    $Owner = (Read-Host "GitHub username").Trim()
 }
-if (-not $Owner) { throw "Ник не указан" }
+if (-not $Owner) { throw "Owner is empty" }
 
 $cfgPath = Join-Path (Get-Location) "publish.json"
 $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
@@ -38,18 +38,18 @@ if (-not (Test-Path ".git")) {
 
 git add -A
 git -c user.name="BLAZAR" -c user.email="blazar@local" commit -m "BLAZAR release $Tag" 2>$null
-if ($LASTEXITCODE -ne 0) { Write-Host "Нечего коммитить или коммит не нужен" }
+if ($LASTEXITCODE -ne 0) { Write-Host "Nothing to commit" }
 
 git remote remove origin 2>$null
 git remote add origin "https://github.com/$Owner/$Repo.git"
 
-Write-Host "Пуш основной ветки..."
+Write-Host "Pushing main..."
 git push -u origin main
-if ($LASTEXITCODE -ne 0) { throw "git push не удался (логин/токен?)" }
+if ($LASTEXITCODE -ne 0) { throw "git push failed (login/token?)" }
 
-Write-Host "Ставлю тег $Tag и запускаю сборку..."
+Write-Host "Tagging $Tag..."
 git tag $Tag 2>$null
 git push origin $Tag
-if ($LASTEXITCODE -ne 0) { throw "git push тега не удался" }
+if ($LASTEXITCODE -ne 0) { throw "tag push failed" }
 
-Write-Host "Готово: https://github.com/$Owner/$Repo/releases"
+Write-Host "Done: https://github.com/$Owner/$Repo/releases"
