@@ -219,12 +219,17 @@ def load_data (force =False ):
         data ["ships_owned"]=["fighter"]+[s for s in (owned_ships or [])if s in SHIPS and s !="fighter"]
     if data ["ship"]not in data ["ships_owned"]:
         data ["ship"]="fighter"
+    _snap =data .get ("coins_snapshot")
+    if isinstance (_snap ,int )and data .get ("coins",0 )>_snap :
+        data ["_cheat_rollback"]=data ["coins"]-_snap 
+        data ["coins"]=_snap 
     _data_cache =data 
     return _data_cache 
 
 
 def save_data (d ):
     global _data_cache 
+    d ["coins_snapshot"]=d .get ("coins",0 )
     try :
         _ensure_dirs ()
         payloads ={name :{}for name in SAVE_FILES }

@@ -54,6 +54,11 @@ def main ():
     if update_prompt .run (lang )=="restarted":
         pygame .quit ()
         sys .exit (0 )
+    try :
+        import extras .cheat_guard as _cheat_guard 
+        _cheat_guard .check ()
+    except Exception :
+        pass 
     if data .get ("control_mode")not in ("wasd","mouse"):
         from extras .control_choice import choose_control 
         data ["control_mode"]=choose_control ()
