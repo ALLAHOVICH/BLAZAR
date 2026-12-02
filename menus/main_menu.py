@@ -245,6 +245,9 @@ def main_menu ():
                     if rect .collidepoint (e .pos ):
                         selected =i 
                         music_manager .play_sfx ("ui_click")
+                        if menu_keys [i ]=="boss"and data .get ("campaign_level",1 )<30 :
+                            music_manager .play_sfx ("hit")
+                            continue 
                         return menu_keys [i ]
                     y +=45 
 
