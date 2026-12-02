@@ -42,7 +42,7 @@ jobs:
         with:
           files: |
             BLAZAR.zip
-          generate_release_notes: true
+          body_path: RELEASE_NOTES.md
       - name: Publish manifest
         shell: pwsh
         run: |

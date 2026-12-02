@@ -50,18 +50,8 @@ class Meteor :
         self .length =random .randint (30 ,80 )
         self .size =random .randint (1 ,3 )
         self .life =1 
-        self ._cool =0 
 
     def update (self ,dt =1.0 ):
-        self ._cool =max (0 ,self ._cool -dt )
-        if self ._cool <=0 and pygame .mouse .get_pressed ()[0 ]:
-            mx ,my =pygame .mouse .get_pos ()
-            if (self .x -mx )**2 +(self .y -my )**2 <45 **2 :
-                self .vx *=-1.1 
-                self .vy *=-1.1 
-                self .vx +=random .uniform (-0.6 ,0.6 )
-                self .vy +=random .uniform (-0.6 ,0.6 )
-                self ._cool =25 
         self .x +=self .vx *dt 
         self .y +=self .vy *dt 
 

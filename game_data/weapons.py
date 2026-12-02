@@ -25,10 +25,6 @@ WEAPONS ={
 6 :{"name":{"en":"Harpoon","ru":"Гарпун"},"desc":{"en":"Pierces 3 enemies","ru":"Пробивает 3 врагов"},"price":4500 ,"color":(120 ,220 ,255 )},
 7 :{"name":{"en":"Triple Plasma","ru":"Тройная плазма"},"desc":{"en":"3 plasma bolts","ru":"3 плазменных заряда"},"price":5500 ,"color":(200 ,120 ,255 )},
 8 :{"name":{"en":"Pellet Storm","ru":"Шторм дроби"},"desc":{"en":"8 pellets, wide spread","ru":"8 дробин, широко"},"price":5000 ,"color":(255 ,170 ,90 )},
-9 :{"name":{"en":"Plasma Fan","ru":"Плазменный веер"},"desc":{"en":"Wide plasma burst","ru":"Широкий плазменный залп"},"price":4000 ,"color":(255 ,120 ,255 )},
-10 :{"name":{"en":"Harpoon Volley","ru":"Гарпунный залп"},"desc":{"en":"Piercing rocket salvo","ru":"Пробивной ракетный залп"},"price":4500 ,"color":(120 ,220 ,255 )},
-11 :{"name":{"en":"Pellet Beam","ru":"Дробь-луч"},"desc":{"en":"Beam with pellet edge","ru":"Луч с дробью по краям"},"price":5000 ,"color":(255 ,90 ,90 )},
-12 :{"name":{"en":"Carpet","ru":"Ковёр"},"desc":{"en":"Seven homing shots","ru":"Семь самонаводящихся снарядов"},"price":5500 ,"color":(255 ,200 ,80 )},
 }
 
 

@@ -184,6 +184,12 @@ def reset_all ():
 migrate_single_file ()
 
 
+PROTECTED_KEYS =("coins","crystals","damage","max_hp","weapon_up_lvls",
+"weapons_owned","boss_wins","campaign_level","player_level","player_xp",
+"skins_owned","ships_owned","wingmen","wingman_damage_lvl","wingman_speed_lvl",
+"total_kills","total_boss_kills")
+
+
 def load_data (force =False ):
     from game_data.skins import SHIPS
     global _data_cache 
@@ -219,17 +225,20 @@ def load_data (force =False ):
         data ["ships_owned"]=["fighter"]+[s for s in (owned_ships or [])if s in SHIPS and s !="fighter"]
     if data ["ship"]not in data ["ships_owned"]:
         data ["ship"]="fighter"
-    _snap =data .get ("coins_snapshot")
-    if isinstance (_snap ,int )and data .get ("coins",0 )>_snap :
-        data ["_cheat_rollback"]=data ["coins"]-_snap 
-        data ["coins"]=_snap 
+    _snap =data .get ("state_snapshot")
+    if isinstance (_snap ,dict ):
+        _diff =[k for k in _snap if data .get (k )!=_snap [k ]]
+        if _diff :
+            for k in _diff :
+                data [k ]=_snap [k ]
+            data ["_cheat_rollback"]=len (_diff )
     _data_cache =data 
     return _data_cache 
 
 
 def save_data (d ):
     global _data_cache 
-    d ["coins_snapshot"]=d .get ("coins",0 )
+    d ["state_snapshot"]={k :copy .deepcopy (d .get (k ))for k in PROTECTED_KEYS}
     try :
         _ensure_dirs ()
         payloads ={name :{}for name in SAVE_FILES }

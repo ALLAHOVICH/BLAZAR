@@ -341,6 +341,9 @@ def play_menu ():
                     selected =(selected -1 )%len (items )
                 elif e .key ==pygame .K_RETURN :
                     music_manager .play_sfx ("ui_click")
+                    if items [selected ][0 ]=="boss"and data .get ("campaign_level",1 )<30 :
+                        music_manager .play_sfx ("hit")
+                        continue 
                     return items [selected ][0 ]
                 elif e .key ==pygame .K_F11 :
                     toggle_fullscreen ()
@@ -352,10 +355,12 @@ def play_menu ():
             if e .type ==pygame .MOUSEBUTTONDOWN and e .button ==1 :
                 y =180 
                 for i ,(key ,item )in enumerate (items ):
-                    text =font .render (item ,True ,WHITE )
-                    rect =text .get_rect (center =(WIDTH //2 ,y ))
+                    rect =font .render (item ,True ,WHITE ).get_rect (center =(WIDTH //2 ,y ))
                     if rect .collidepoint (e .pos ):
+                        if key =="boss"and data .get ("campaign_level",1 )<30 :
+                            music_manager .play_sfx ("hit")
+                            break 
                         selected =i 
                         music_manager .play_sfx ("ui_click")
-                        return items [i ][0 ]
+                        return key 
                     y +=55 

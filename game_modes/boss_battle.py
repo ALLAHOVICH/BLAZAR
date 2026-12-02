@@ -170,7 +170,7 @@ def boss_battle ():
                 boss .update_clones (player .x ,player .y ,dt )
                 for cl in boss .clones [:]:
                     if cl .get_rect ().colliderect (player .get_rect ()):
-                        player .take_damage (2 )
+                        player .take_damage (getattr (bb ,"dmg" ,2 ))
                         music_manager .play_sfx ("hit")
                         if player .hp <=0 :
                             game_over =True 
@@ -239,7 +239,7 @@ def boss_battle ():
                     if wm .dead :
                         continue 
                     if bb .get_rect ().colliderect (wm .get_rect ()):
-                        wm .take_damage (2 )
+                        wm .take_damage (getattr (bb ,"dmg" ,2 ))
                         if bb in boss .bullets :
                             boss .bullets .remove (bb )
                         music_manager .play_sfx ("hit")

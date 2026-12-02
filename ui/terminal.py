@@ -274,7 +274,7 @@ class Terminal :
         self .output .append (f"Lang: {data .get ('language','en')}")
 
     def cmd_version (self ,args ):
-        self .output .append ("BLAZAR v4.0")
+        self .output .append ("BLAZAR v4.1")
 
     def cmd_settings (self ,args ):
         data =load_data ()

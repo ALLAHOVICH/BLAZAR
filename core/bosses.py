@@ -24,13 +24,13 @@ class Boss :
         self .w =140 
         self .h =120 
         self .boss_level =boss_level 
-        self .max_hp =80 +boss_level *40 
+        self .max_hp =min (1000000 ,80 +boss_level *40 ) 
         self .hp =self .max_hp 
         self .speed =1.8 
 
         self .has_laser =boss_level >=10 
         self .has_shield =boss_level >=15 
-        self .max_shield_hp =(90 +boss_level *45 )if self .has_shield else 0 
+        self .max_shield_hp =min (1000000 ,90 +boss_level *45 )if self .has_shield else 0 
         self .shield_hp =self .max_shield_hp 
 
         self .laser_timer =0 
@@ -56,6 +56,8 @@ class Boss :
         self .phase =1 
         self .overheat =0 
         self .rocket_timer =0 
+        self .bullet_dmg =min (200 ,2 +boss_level //2 )
+        self .rocket_dmg =20 
         self .heat =0 
         self .attack_n =0 
         self .warn_timer =0 
@@ -104,7 +106,7 @@ class Boss :
                     self .heat +=shots 
                     if self .heat >=30 :
                         self .heat =0 
-                        self .overheat =150 +random .randint (0 ,60 )
+                        self .overheat =60 
 
         if self .boss_level >=30 and self .entered and player_x is not None :
             self .rocket_timer +=dt 
@@ -114,13 +116,14 @@ class Boss :
                 for k in range (5 ):
                     b =BossBullet (self .x ,self .y ,base +(k -2 )*0.12 ,3 ,self .light_color )
                     b .homing =True 
+                    b .dmg =self .rocket_dmg 
                     self .bullets .append (b )
 
         for b in self .bullets [:]:
             if getattr (b ,"homing" ,False )and player_x is not None :
                 tgt =math .atan2 (player_y -b .y ,player_x -b .x )
                 diff =(tgt -b .angle +math .pi )%math .tau -math .pi 
-                b .angle +=max (-0.03 ,min (0.03 ,diff ))
+                b .angle +=max (-0.12 ,min (0.12 ,diff ))
             b .update (dt )
             if b .x <-50 or b .x >WIDTH +50 or b .y <-50 or b .y >HEIGHT +50 :
                 self .bullets .remove (b )

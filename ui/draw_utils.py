@@ -21,7 +21,37 @@ from localization import get_text
 from settings import BLAZAR_YELLOW, DARK_GRAY, GOLD, HEIGHT, WHITE, WIDTH, font, frame_dt, screen, small_font
 
 
+_TITLE_ART ={
+"МАГАЗИН":"shop_ru","SHOP":"shop_en",
+"ДОСТИЖЕНИЯ":"achievements_ru","ACHIEVEMENTS":"achievements_en",
+"СКИНЫ":"skins_ru","SKINS":"skins_en",
+"АНГАР":"hangar_ru","HANGAR":"hangar_en",
+"НАСТРОЙКИ":"settings_ru","SETTINGS":"settings_en",
+"ЕЖЕДНЕВНАЯ НАГРАДА":"daily_reward_ru","DAILY REWARD":"daily_reward_en",
+}
+_TITLE_CACHE ={}
+
+
+def _title_surface (text ):
+    key =_TITLE_ART .get (str (text ).strip ())
+    if not key :
+        return None 
+    if key not in _TITLE_CACHE :
+        _img =settings .load_image ("ui/titles/%s.png"%key )
+        if _img is not None :
+            _h =_img .get_height ()
+            _nh =64 
+            _img =pygame .transform .smoothscale (_img ,(max (1 ,int (_img .get_width ()*_nh /_h )),_nh ))
+        _TITLE_CACHE [key ]=_img 
+    return _TITLE_CACHE [key ]
+
+
 def draw_centered (text ,font_obj ,color ,y ):
+    art =_title_surface (text )
+    if art is not None :
+        rect =art .get_rect (center =(WIDTH //2 ,y ))
+        settings .screen .blit (art ,rect )
+        return rect 
     surf =font_obj .render (text ,True ,color )
     rect =surf .get_rect (center =(WIDTH //2 ,y ))
     settings.screen .blit (surf ,rect )
@@ -47,7 +77,7 @@ def draw_scroll_text (text ,font_obj ,color ,x ,y ,max_w ,speed =55 ):
 
 def draw_weapon_icon (surface ,wid ,cx ,cy ,scale =1.0 ,max_size =None ):
     color =weapon_color (wid )
-    names =("bullet","plasma","rocket","shotgun","laser","volley","harpoon","triple","storm","fan","harpoon_volley","beam","carpet")
+    names =("bullet","plasma","rocket","shotgun","laser","volley","harpoon","triple","storm")
     if 0 <=wid <len (names ):
         size =max (8 ,int (48 *scale ))
         if max_size is not None :

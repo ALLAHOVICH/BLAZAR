@@ -27,7 +27,7 @@ T ={
 "resume":"RESUME","main_menu":"MAIN MENU",
 
 
-"fullscreen":"F11 - Fullscreen","version":"v4.0",
+"fullscreen":"F11 - Fullscreen","version":"v4.1",
 "vsync":"V-SYNC","crystals":"CRYSTALS","hud_skins":"HUD SKINS",
 "campaign_level":"CAMPAIGN LEVEL","arcade_wave":"ARCADE WAVE",
 "boss_battle_lvl":"BOSS BATTLE (LVL","score":"SCORE",
@@ -72,7 +72,7 @@ T ={
 
 
 "fullscreen":"F11 - Полный экран",
-"version":"v4.0","campaign_level":"УРОВЕНЬ КАМПАНИИ",
+"version":"v4.1","campaign_level":"УРОВЕНЬ КАМПАНИИ",
 "vsync":"V-SYNC","crystals":"КРИСТАЛЛЫ","hud_skins":"СКИНЫ HUD",
 "arcade_wave":"ВОЛНА","boss_battle_lvl":"БОСС (УРОВЕНЬ",
 "score":"ОЧКИ","hp_text":"ЖИЗНИ","lvl_text":"УРОВЕНЬ",

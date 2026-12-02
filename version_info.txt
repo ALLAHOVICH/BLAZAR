@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(4, 0, 0, 0),
-    prodvers=(4, 0, 0, 0),
+    filevers=(4, 1, 0, 0),
+    prodvers=(4, 1, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -17,13 +17,13 @@ VSVersionInfo(
           [
             StringStruct('CompanyName', 'BLAZAR'),
             StringStruct('FileDescription', 'BLAZAR — космический шутер'),
-            StringStruct('FileVersion', '4.0.0.0'),
+            StringStruct('FileVersion', '4.1.0.0'),
             StringStruct('InternalName', 'BLAZAR'),
             StringStruct('LegalCopyright', '© 2026 BLAZAR Studio. Все права защищены.'),
             StringStruct('LegalTrademarks', 'BLAZAR'),
             StringStruct('OriginalFilename', 'BLAZAR.exe'),
             StringStruct('ProductName', 'BLAZAR'),
-            StringStruct('ProductVersion', '4.0.0.0'),
+            StringStruct('ProductVersion', '4.1.0.0'),
             StringStruct('Comments', '2D-шутер на pygame, сборка PyInstaller')
           ]
         )

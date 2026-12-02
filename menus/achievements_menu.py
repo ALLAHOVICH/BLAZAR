@@ -47,8 +47,8 @@ def achievements_menu ():
         total =len (ACHIEVEMENTS )
         got =len (earned_list )
 
-        title =huge_font .render (get_text ('achievements',lang ),True ,main_color )
-        settings.screen .blit (title ,(WIDTH //2 -title .get_width ()//2 ,25 ))
+        from ui .draw_utils import draw_centered as _draw_centered 
+        _draw_centered (get_text ('achievements',lang ),huge_font ,main_color ,25 )
 
         progress_text =font .render (f"{got } / {total }",True ,GOLD )
         settings.screen .blit (progress_text ,(WIDTH //2 -progress_text .get_width ()//2 ,75 ))
