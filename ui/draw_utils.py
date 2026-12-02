@@ -47,7 +47,7 @@ def draw_scroll_text (text ,font_obj ,color ,x ,y ,max_w ,speed =55 ):
 
 def draw_weapon_icon (surface ,wid ,cx ,cy ,scale =1.0 ,max_size =None ):
     color =weapon_color (wid )
-    names =("bullet","plasma","rocket","shotgun","laser","volley","harpoon","triple","storm")
+    names =("bullet","plasma","rocket","shotgun","laser","volley","harpoon","triple","storm","fan","harpoon_volley","beam","carpet")
     if 0 <=wid <len (names ):
         size =max (8 ,int (48 *scale ))
         if max_size is not None :
