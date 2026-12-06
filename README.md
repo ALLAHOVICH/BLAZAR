@@ -38,16 +38,6 @@ python -m PyInstaller --noconfirm --onedir --noconsole --contents-directory . ^
 
 `build.ps1 -Clean` сначала удаляет `build` и `dist`.
 
-## Сборка установщика
-
-Исходники установщика лежат в отдельном репозитории `BLAZAR-Installer`. Локально:
-
-```
-powershell -File installer\build.ps1
-```
-
-Результат: `dist_setup\BLAZARSetup.exe`.
-
 ## Релизы
 
 - Тег вида `v4.1` (формат major.minor, без третьего числа).
