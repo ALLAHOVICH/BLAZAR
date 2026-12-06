@@ -51,7 +51,9 @@ def main ():
     set_theme (data .get ("color_theme","orange"))
     set_vsync (data .get ("vsync",False ))
     lang =data .get ("language","en")
-    if update_prompt .run (lang )=="restarted":
+    from extras .loading_screen import run_with_loading 
+    _update_result =run_with_loading (lambda :update_prompt .run (lang ),lang )
+    if _update_result =="restarted":
         pygame .quit ()
         sys .exit (0 )
     try :
